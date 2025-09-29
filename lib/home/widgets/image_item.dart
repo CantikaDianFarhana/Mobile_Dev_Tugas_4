@@ -4,23 +4,27 @@ import 'package:flutter/material.dart';
 
 import '../models/image_gallery.dart';
 
+// Membuat kelas ImageItem sebagai widget yang tidak berubah (StatelessWidget)
 class ImageItem extends StatelessWidget {
   final ImageGallery image;
 
+  // Konstruktor dengan parameter data gambar
   const ImageItem({
     super.key,
     required this.image,
   });
 
+  // Fungsi untuk membangun tampilan widget
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
+    Size size = MediaQuery.of(context).size; // Menyesuaikan ukuran layar perangkat
     return SizedBox(
-      width: size.width / 4 - 16,
-      height: size.width / 4 - 16,
+      width: size.width / 4 - 16, // Lebar: 1/4 layar dikurangi padding
+      height: size.width / 4 - 16, // Tinggi: 1/4 layar dikurangi padding
       child: (image.isOnLongPress)
           ? Stack(
               children: [
+                // Elemen 1: Gambar dengan sudut membulat
                 Positioned.fill(
                   child: ClipRRect(
                     borderRadius: BorderRadiusGeometry.circular(4),
@@ -30,6 +34,7 @@ class ImageItem extends StatelessWidget {
                     ),
                   ),
                 ),
+                // Elemen 2: Border transparan untuk menandai pilihan
                 Positioned.fill(
                   child: Container(
                     width: size.width / 4 - 16,
@@ -44,6 +49,7 @@ class ImageItem extends StatelessWidget {
                     ),
                   ),
                 ),
+                // Elemen 3: Ikon centang untuk menandai gambar dipilih
                 Positioned(
                   top: 6,
                   right: 6,
@@ -53,7 +59,7 @@ class ImageItem extends StatelessWidget {
                       color: Colors.deepPurpleAccent,
                     ),
                     child: Icon(
-                      Icons.check,
+                      Icons.check, // Ikon centang
                       color: Colors.white,
                       size: 16,
                     ),
@@ -61,10 +67,11 @@ class ImageItem extends StatelessWidget {
                 ),
               ],
             )
+          // Jika tidak dipilih, hanya tampilkan gambar
           : ClipRRect(
               borderRadius: BorderRadiusGeometry.circular(4),
               child: Image.file(
-                File(image.path),
+                File(image.path), // Memuat gambar dari file
                 fit: BoxFit.cover,
               ),
             ),
